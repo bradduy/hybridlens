@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HybridLens — Hybrid AI Image Understanding</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🔍 HybridLens</h1>
+  <p class="tagline">Private-by-default image understanding. On-device first, cloud only when it helps.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>1. Pick an image</h2>
+    <div id="dropzone">
+      <p>Drop an image here, or</p>
+      <label class="btn" for="fileInput">Choose image</label>
+      <input type="file" id="fileInput" accept="image/*" hidden>
+      <p class="hint">Try one of the samples:</p>
+      <div id="samples">
+        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=200" alt="Sample: a cat" data-sample crossorigin="anonymous">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=200" alt="Sample: a plate of food" data-sample crossorigin="anonymous">
+        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=200" alt="Sample: a foggy mountain landscape" data-sample crossorigin="anonymous">
+      </div>
+    </div>
+    <div id="previewWrap" hidden>
+      <img id="preview" alt="Selected image preview">
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Hybrid inference</h2>
+    <p class="explainer">
+      <strong>Step A — On-device:</strong> a vision model (ViT-GPT2) runs 100% in your browser via
+      Transformers.js / WebAssembly. Your image never leaves the device.<br>
+      <strong>Step B — Cloud (optional):</strong> if you add a Gemini API key, the on-device caption is sent
+      (text only, not the image) to Gemini in the cloud to produce a richer description, alt text and tags.
+      Offline or no key? The on-device result stands on its own — that is the hybrid fallback.
+    </p>
+    <label for="apiKey">Gemini API key (optional, stored only in this browser tab)</label>
+    <input type="password" id="apiKey" placeholder="AIza… (from Google AI Studio)" autocomplete="off">
+    <div class="row">
+      <button id="runBtn" class="btn primary" disabled>Run hybrid analysis</button>
+      <span id="routeBadge" class="badge" hidden></span>
+    </div>
+    <p id="status" class="status"></p>
+  </section>
+
+  <section class="card" id="resultsCard" hidden>
+    <h2>3. Results</h2>
+    <div class="result-block">
+      <h3>On-device caption <span id="deviceMeta" class="meta"></span></h3>
+      <p id="deviceCaption" class="result-text">—</p>
+    </div>
+    <div class="result-block" id="cloudBlock" hidden>
+      <h3>Cloud-enhanced description <span id="cloudMeta" class="meta"></span></h3>
+      <p id="cloudText" class="result-text">—</p>
+      <h4>Alt text</h4>
+      <p id="cloudAlt" class="result-text">—</p>
+      <h4>Tags</h4>
+      <p id="cloudTags" class="result-text">—</p>
+    </div>
+    <p id="fallbackNote" class="hint" hidden></p>
+  </section>
+</main>
+
+<footer>
+  <p>Built for the #BuildHybridAI Hackathon (Google × Firebase) on Devpost.
+     On-device model: Xenova/vit-gpt2-image-captioning via Transformers.js.
+     Cloud model: Gemini 2.5 Flash via the Gemini API. No image is uploaded anywhere by this app.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
