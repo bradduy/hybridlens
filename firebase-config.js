@@ -13,13 +13,14 @@ export const firebaseConfig = {
 };
 
 // Firebase AI Logic requires App Check.
-// - recaptchaSiteKey: a reCAPTCHA v3 site key registered in Firebase console → App Check
+// - recaptchaSiteKey: a reCAPTCHA Enterprise (Google Cloud Fraud Defense) site key, registered in
+//   Firebase console → App Check with the reCAPTCHA Enterprise provider
 //   (add your GitHub Pages domain and localhost to the key's allowed domains).
 // - debugToken: optional. A debug token created in Firebase console → App Check → Manage debug
 //   tokens. Use it for local development; anyone who has it can pass App Check, so prefer
 //   reCAPTCHA for the public site.
 export const appCheckConfig = {
-  recaptchaSiteKey: '6LcCQTouAAAAAJlSdeWxymaFrpRvVjvPPSxGc92J',
+  recaptchaSiteKey: '6Lc75DkuAAAAAFeUkj-vatUrpoyrZdLmhhq2JFaQ',
   debugToken: '',
 };
 

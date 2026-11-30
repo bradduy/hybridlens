@@ -57,7 +57,7 @@ This is the split hybrid inference was made for:
 
 All AI calls go through the Firebase JS SDK (`firebase@13.3.0`) — see [`js/ai.js`](js/ai.js):
 
-- `initializeApp` + `initializeAppCheck` (reCAPTCHA v3, or a debug token for local dev) — App Check is required by Firebase AI Logic.
+- `initializeApp` + `initializeAppCheck` (reCAPTCHA Enterprise, or a debug token for local dev) — App Check is required by Firebase AI Logic.
 - `getAI(app, { backend: new GoogleAIBackend() })`
 - Scan model: `getGenerativeModel(ai, { mode: InferenceMode.ONLY_ON_DEVICE, onDeviceParams: { createOptions, promptOptions: { responseConstraint } } })`,
   with `initializeDeviceModel()` triggered by the *Enable on-device AI* button to download Gemini Nano.
@@ -78,8 +78,9 @@ Without Firebase configured, OCR + rule-based redaction + copy/download still wo
 
 1. Create a Firebase project → **AI Logic** → *Get started* → choose the **Gemini Developer API**.
 2. Project settings → *Your apps* → add a **Web app**; copy its config into [`firebase-config.js`](firebase-config.js).
-3. **App Check** → register the web app with **reCAPTCHA v3** (paste the reCAPTCHA *secret* key in the
-   console only); put the *site* key in `firebase-config.js`. Allowed domains: `bradduy.github.io`, `localhost`.
+3. **App Check** → register the web app with **reCAPTCHA Enterprise** (Google Cloud Fraud Defense; the
+   reCAPTCHA v3 Classic provider can no longer be registered). Create the key in the same Google Cloud project
+   with allowed domains `bradduy.github.io` and `localhost`, and put its *site* key in `firebase-config.js`.
    For local development you can instead add a debug token in App Check → *Manage debug tokens*.
 4. Enforce App Check for Firebase AI Logic.
 

@@ -12,7 +12,7 @@
 //              back to Gemini Nano on the device.
 
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js';
-import { initializeAppCheck, ReCaptchaV3Provider } from 'https://www.gstatic.com/firebasejs/13.3.0/firebase-app-check.js';
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'https://www.gstatic.com/firebasejs/13.3.0/firebase-app-check.js';
 import {
   getAI, getGenerativeModel, GoogleAIBackend, InferenceMode, InferenceSource,
 } from 'https://www.gstatic.com/firebasejs/13.3.0/firebase-ai.js';
@@ -67,7 +67,7 @@ export function init() {
   const app = initializeApp(firebaseConfig);
   // With only a debug token configured, the provider key is never used for token exchange.
   initializeAppCheck(app, {
-    provider: new ReCaptchaV3Provider(appCheckConfig.recaptchaSiteKey || 'debug-token-mode'),
+    provider: new ReCaptchaEnterpriseProvider(appCheckConfig.recaptchaSiteKey || 'debug-token-mode'),
     isTokenAutoRefreshEnabled: true,
   });
   ai = getAI(app, { backend: new GoogleAIBackend() });
