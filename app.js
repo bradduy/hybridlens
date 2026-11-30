@@ -144,8 +144,9 @@ $('scanBtn').addEventListener('click', async () => {
         // Candidates already covered by a rule don't need the model's opinion.
         const ruled = new Set(found.flatMap(f => f.words));
         const cands = candidates(doc).filter(c => !c.words.every(w => ruled.has(w)));
-        const items = await AI.scanOnDevice(doc.lines, $('policy').value.trim(), cands,
+        const { items, failed, total } = await AI.scanOnDevice(doc.lines, $('policy').value.trim(), cands,
           (i, n) => { status.textContent = `Gemini Nano is checking the text on this device (step ${i}/${n})…`; });
+        if (failed === total) throw new Error('every on-device step failed');
         let matched = 0;
         for (const it of items) {
           if (isHarmless(it.text)) continue;
@@ -154,7 +155,8 @@ $('scanBtn').addEventListener('click', async () => {
             matched++;
           }
         }
-        aiNote = ` Gemini Nano (on-device) flagged ${matched}.`;
+        aiNote = ` Gemini Nano (on-device) flagged ${matched}.`
+          + (failed ? ` ${failed} of ${total} on-device steps failed, so check the list carefully.` : '');
       } catch (e) {
         aiNote = ` Gemini Nano scan failed (${e.message}); used the rule engine only.`;
       }

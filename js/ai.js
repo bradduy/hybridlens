@@ -187,30 +187,56 @@ async function runOnDevice(prompt, model = scanModel) {
   return result.response.text();
 }
 
-// Returns [{ text, category }] found by Gemini Nano on the device.
+// Candidates are classified in small batches, each with only the lines around its
+// candidates as context, so long screenshots are covered completely and stay within
+// Nano's context window.
+function candidateBatches(lines, cands, size = 20, maxChars = 1800) {
+  const out = [];
+  for (let i = 0; i < cands.length; i += size) {
+    const batch = cands.slice(i, i + size);
+    const keep = new Set();
+    for (const c of batch) for (let k = c.line - 1; k <= c.line + 1; k++) if (lines[k] !== undefined) keep.add(k);
+    let text = '';
+    for (const k of [...keep].sort((a, b) => a - b)) {
+      if (text.length + lines[k].length > maxChars) break;
+      text += `${lines[k]}\n`;
+    }
+    out.push({ batch, text });
+  }
+  return out;
+}
+
+// Returns { items: [{ text, category }], failed } found by Gemini Nano on the device.
 //   Pass 1 (per chunk): free extraction of personal data and secrets.
-//   Pass 2: classify candidate spans (names, companies, amounts…) against the user's rules,
-//           with output constrained to the candidate ids.
+//   Pass 2 (per batch): classify candidate spans (names, companies, amounts…) against the
+//           user's rules, with output constrained to the candidate ids.
+// A failed step is counted and skipped, so one bad call doesn't discard the other results.
 export async function scanOnDevice(lines, policy, cands, onStep) {
   const parts = chunks(lines);
-  const total = parts.length + (cands.length ? 1 : 0);
+  const batches = candidateBatches(lines, cands);
+  const total = parts.length + batches.length;
   const items = [];
-  for (let i = 0; i < parts.length; i++) {
-    onStep?.(i + 1, total);
-    items.push(...parseItems(await runOnDevice(personalPrompt(parts[i]))));
+  let step = 0;
+  let failed = 0;
+  for (const part of parts) {
+    onStep?.(++step, total);
+    try { items.push(...parseItems(await runOnDevice(personalPrompt(part)))); } catch { failed++; }
   }
-  if (cands.length) {
-    onStep?.(total, total);
-    const text = lines.join('\n').slice(0, 3000);
-    const raw = await runOnDevice(classifyPrompt(text, cands, policy), deviceModel(classifySchema(cands.length)));
+  for (const { batch, text } of batches) {
+    onStep?.(++step, total);
     try {
+      const raw = await runOnDevice(classifyPrompt(text, batch, policy), deviceModel(classifySchema(batch.length)));
       for (const h of JSON.parse(raw).hide || []) {
-        if (cands[h.id]) items.push({ text: cands[h.id].text, category: h.category });
+        if (batch[h.id]) items.push({ text: batch[h.id].text, category: h.category });
       }
-    } catch { /* ignore malformed output; rules + pass 1 still apply */ }
+    } catch { failed++; }
   }
-  return items.filter(it => it && typeof it.text === 'string' && it.text.trim()
-    && CATEGORIES[it.category] !== undefined);
+  return {
+    items: items.filter(it => it && typeof it.text === 'string' && it.text.trim()
+      && CATEGORIES[it.category] !== undefined),
+    failed,
+    total,
+  };
 }
 
 async function blobToBase64(blob) {

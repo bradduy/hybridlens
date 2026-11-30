@@ -146,7 +146,7 @@ const CANDIDATE_RES = [
   /\b\p{Lu}[\p{Ll}'’-]+(?: \p{Lu}[\p{Ll}'’-]+){1,3}\b/gu,
   /(?:[$€£¥₫]\s?\d[\d,.]*(?:\s?(?:k|m|bn|million|billion))?|\b\d[\d,.]*\s?(?:USD|EUR|VND|đ|dollars)\b)/giu,
 ];
-export function candidates(doc, max = 60) {
+export function candidates(doc, max = 400) {
   const seen = new Map();
   for (const re of CANDIDATE_RES) {
     re.lastIndex = 0;
@@ -157,7 +157,7 @@ export function candidates(doc, max = 60) {
       if (words.length && !seen.has(m[0])) seen.set(m[0], words);
     }
   }
-  return [...seen].map(([text, words]) => ({ text, words }));
+  return [...seen].map(([text, words]) => ({ text, words, line: doc.words[words[0]].line }));
 }
 
 // Small models over-flag timestamps and dates; they are not private on their own.
