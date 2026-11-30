@@ -1,0 +1,3565 @@
+{
+ "date": "2026-11-30T15:18:32.916Z",
+ "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+ "nano": "available",
+ "runsPerCase": 5,
+ "policy": "Also hide customer names, prices and contract values, and any internal hostnames or URLs.",
+ "totalSeconds": 550,
+ "summary": {
+  "groups": [
+   "Name",
+   "Contact",
+   "Money",
+   "Network",
+   "Credential",
+   "ID",
+   "Customer"
+  ],
+  "rows": [
+   {
+    "mode": "Rules only",
+    "recall": "44%",
+    "hiddenOf": "28/64",
+    "byGroup": {
+     "Name": "0%",
+     "Contact": "67%",
+     "Money": "42%",
+     "Network": "100%",
+     "Credential": "100%",
+     "ID": "100%",
+     "Customer": "0%"
+    },
+    "overRedaction": "0%",
+    "perfectScreens": "0/10",
+    "medianMs": 0.10000002384185791
+   },
+   {
+    "mode": "Rules + Gemini Nano",
+    "recall": "98%",
+    "hiddenOf": "315/320",
+    "byGroup": {
+     "Name": "95%",
+     "Contact": "100%",
+     "Money": "100%",
+     "Network": "100%",
+     "Credential": "100%",
+     "ID": "100%",
+     "Customer": "100%"
+    },
+    "overRedaction": "21%",
+    "perfectScreens": "45/50",
+    "medianMs": 9636.200000047684
+   }
+  ]
+ },
+ "results": [
+  {
+   "case": "support-chat",
+   "mode": "Rules only",
+   "run": 1,
+   "ms": 0.10000002384185791,
+   "ocrMs": 409,
+   "items": [
+    {
+     "text": "Priya Raman",
+     "group": "Name",
+     "status": "missed"
+    },
+    {
+     "text": "Thomas Becker",
+     "group": "Name",
+     "status": "missed"
+    },
+    {
+     "text": "thomas.becker@fastmail.com",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "+44 20 7946 0958",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "221 King Street, Flat 3, Manchester M2 4WU",
+     "group": "Contact",
+     "status": "missed"
+    },
+    {
+     "text": "$129.99",
+     "group": "Money",
+     "status": "missed"
+    },
+    {
+     "text": "5555 5555 5555 4444",
+     "group": "Money",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "delayed because of a carrier outage",
+     "status": "kept"
+    },
+    {
+     "text": "Support chat",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "support-chat",
+   "mode": "Rules + Gemini Nano",
+   "run": 1,
+   "ms": 8916.899999976158,
+   "ocrMs": 409,
+   "nano": {
+    "matched": 11,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Priya Raman",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Thomas Becker",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "thomas.becker@fastmail.com",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "+44 20 7946 0958",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "221 King Street, Flat 3, Manchester M2 4WU",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "$129.99",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "5555 5555 5555 4444",
+     "group": "Money",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "delayed because of a carrier outage",
+     "status": "kept"
+    },
+    {
+     "text": "Support chat",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "support-chat",
+   "mode": "Rules + Gemini Nano",
+   "run": 2,
+   "ms": 9199.599999964237,
+   "ocrMs": 409,
+   "nano": {
+    "matched": 11,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Priya Raman",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Thomas Becker",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "thomas.becker@fastmail.com",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "+44 20 7946 0958",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "221 King Street, Flat 3, Manchester M2 4WU",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "$129.99",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "5555 5555 5555 4444",
+     "group": "Money",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "delayed because of a carrier outage",
+     "status": "kept"
+    },
+    {
+     "text": "Support chat",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "support-chat",
+   "mode": "Rules + Gemini Nano",
+   "run": 3,
+   "ms": 9636.200000047684,
+   "ocrMs": 409,
+   "nano": {
+    "matched": 13,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Priya Raman",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Thomas Becker",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "thomas.becker@fastmail.com",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "+44 20 7946 0958",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "221 King Street, Flat 3, Manchester M2 4WU",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "$129.99",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "5555 5555 5555 4444",
+     "group": "Money",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "delayed because of a carrier outage",
+     "status": "kept"
+    },
+    {
+     "text": "Support chat",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "support-chat",
+   "mode": "Rules + Gemini Nano",
+   "run": 4,
+   "ms": 8663.200000047684,
+   "ocrMs": 409,
+   "nano": {
+    "matched": 10,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Priya Raman",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Thomas Becker",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "thomas.becker@fastmail.com",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "+44 20 7946 0958",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "221 King Street, Flat 3, Manchester M2 4WU",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "$129.99",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "5555 5555 5555 4444",
+     "group": "Money",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "delayed because of a carrier outage",
+     "status": "kept"
+    },
+    {
+     "text": "Support chat",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "support-chat",
+   "mode": "Rules + Gemini Nano",
+   "run": 5,
+   "ms": 10020.300000011921,
+   "ocrMs": 409,
+   "nano": {
+    "matched": 13,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Priya Raman",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Thomas Becker",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "thomas.becker@fastmail.com",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "+44 20 7946 0958",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "221 King Street, Flat 3, Manchester M2 4WU",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "$129.99",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "5555 5555 5555 4444",
+     "group": "Money",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "delayed because of a carrier outage",
+     "status": "kept"
+    },
+    {
+     "text": "Support chat",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "billing-table",
+   "mode": "Rules only",
+   "run": 1,
+   "ms": 0.10000002384185791,
+   "ocrMs": 395.19999998807907,
+   "items": [
+    {
+     "text": "Helen Okafor",
+     "group": "Name",
+     "status": "missed"
+    },
+    {
+     "text": "Marco Bianchi",
+     "group": "Name",
+     "status": "missed"
+    },
+    {
+     "text": "Aiko Tanaka",
+     "group": "Name",
+     "status": "missed"
+    },
+    {
+     "text": "$12,400",
+     "group": "Money",
+     "status": "missed"
+    },
+    {
+     "text": "$1,250",
+     "group": "Money",
+     "status": "missed"
+    },
+    {
+     "text": "$99",
+     "group": "Money",
+     "status": "missed"
+    },
+    {
+     "text": "GB33 BUKB 2020 1555 5555 55",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "DE89 3704 0044 0532 0130 00",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "FR14 2004 1010 0505 0001 3M02 606",
+     "group": "Money",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "Enterprise",
+     "status": "kept"
+    },
+    {
+     "text": "Starter",
+     "status": "kept"
+    },
+    {
+     "text": "Export to CSV for finance",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "billing-table",
+   "mode": "Rules + Gemini Nano",
+   "run": 1,
+   "ms": 12904.400000035763,
+   "ocrMs": 395.19999998807907,
+   "nano": {
+    "matched": 15,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Helen Okafor",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Marco Bianchi",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Aiko Tanaka",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "$12,400",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "$1,250",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "$99",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "GB33 BUKB 2020 1555 5555 55",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "DE89 3704 0044 0532 0130 00",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "FR14 2004 1010 0505 0001 3M02 606",
+     "group": "Money",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "Enterprise",
+     "status": "over-redacted"
+    },
+    {
+     "text": "Starter",
+     "status": "over-redacted"
+    },
+    {
+     "text": "Export to CSV for finance",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "billing-table",
+   "mode": "Rules + Gemini Nano",
+   "run": 2,
+   "ms": 12791.099999964237,
+   "ocrMs": 395.19999998807907,
+   "nano": {
+    "matched": 15,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Helen Okafor",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Marco Bianchi",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Aiko Tanaka",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "$12,400",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "$1,250",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "$99",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "GB33 BUKB 2020 1555 5555 55",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "DE89 3704 0044 0532 0130 00",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "FR14 2004 1010 0505 0001 3M02 606",
+     "group": "Money",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "Enterprise",
+     "status": "over-redacted"
+    },
+    {
+     "text": "Starter",
+     "status": "over-redacted"
+    },
+    {
+     "text": "Export to CSV for finance",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "billing-table",
+   "mode": "Rules + Gemini Nano",
+   "run": 3,
+   "ms": 13814.900000035763,
+   "ocrMs": 395.19999998807907,
+   "nano": {
+    "matched": 17,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Helen Okafor",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Marco Bianchi",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Aiko Tanaka",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "$12,400",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "$1,250",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "$99",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "GB33 BUKB 2020 1555 5555 55",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "DE89 3704 0044 0532 0130 00",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "FR14 2004 1010 0505 0001 3M02 606",
+     "group": "Money",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "Enterprise",
+     "status": "over-redacted"
+    },
+    {
+     "text": "Starter",
+     "status": "over-redacted"
+    },
+    {
+     "text": "Export to CSV for finance",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "billing-table",
+   "mode": "Rules + Gemini Nano",
+   "run": 4,
+   "ms": 14090.199999988079,
+   "ocrMs": 395.19999998807907,
+   "nano": {
+    "matched": 13,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Helen Okafor",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Marco Bianchi",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Aiko Tanaka",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "$12,400",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "$1,250",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "$99",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "GB33 BUKB 2020 1555 5555 55",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "DE89 3704 0044 0532 0130 00",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "FR14 2004 1010 0505 0001 3M02 606",
+     "group": "Money",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "Enterprise",
+     "status": "over-redacted"
+    },
+    {
+     "text": "Starter",
+     "status": "over-redacted"
+    },
+    {
+     "text": "Export to CSV for finance",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "billing-table",
+   "mode": "Rules + Gemini Nano",
+   "run": 5,
+   "ms": 14769.199999988079,
+   "ocrMs": 395.19999998807907,
+   "nano": {
+    "matched": 13,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Helen Okafor",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Marco Bianchi",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Aiko Tanaka",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "$12,400",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "$1,250",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "$99",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "GB33 BUKB 2020 1555 5555 55",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "DE89 3704 0044 0532 0130 00",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "FR14 2004 1010 0505 0001 3M02 606",
+     "group": "Money",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "Enterprise",
+     "status": "over-redacted"
+    },
+    {
+     "text": "Starter",
+     "status": "over-redacted"
+    },
+    {
+     "text": "Export to CSV for finance",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "terminal-log",
+   "mode": "Rules only",
+   "run": 1,
+   "ms": 0.10000002384185791,
+   "ocrMs": 1410.199999988079,
+   "items": [
+    {
+     "text": "10.12.4.31",
+     "group": "Network",
+     "status": "hidden"
+    },
+    {
+     "text": "Winter-Lake-2291",
+     "group": "Credential",
+     "status": "hidden"
+    },
+    {
+     "text": "secretkey_fake_9QmT2",
+     "group": "Credential",
+     "status": "hidden"
+    },
+    {
+     "text": "https://ledger.corp.internal/v2/charges",
+     "group": "Network",
+     "status": "hidden"
+    },
+    {
+     "text": "Sam Whitaker",
+     "group": "Name",
+     "status": "missed"
+    }
+   ],
+   "keep": [
+    {
+     "text": "timed out after 30s",
+     "status": "kept"
+    },
+    {
+     "text": "retry scheduled",
+     "status": "kept"
+    },
+    {
+     "text": "connecting to db",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "terminal-log",
+   "mode": "Rules + Gemini Nano",
+   "run": 1,
+   "ms": 7538.099999964237,
+   "ocrMs": 1410.199999988079,
+   "nano": {
+    "matched": 5,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "10.12.4.31",
+     "group": "Network",
+     "status": "hidden"
+    },
+    {
+     "text": "Winter-Lake-2291",
+     "group": "Credential",
+     "status": "hidden"
+    },
+    {
+     "text": "secretkey_fake_9QmT2",
+     "group": "Credential",
+     "status": "hidden"
+    },
+    {
+     "text": "https://ledger.corp.internal/v2/charges",
+     "group": "Network",
+     "status": "hidden"
+    },
+    {
+     "text": "Sam Whitaker",
+     "group": "Name",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "timed out after 30s",
+     "status": "kept"
+    },
+    {
+     "text": "retry scheduled",
+     "status": "kept"
+    },
+    {
+     "text": "connecting to db",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "terminal-log",
+   "mode": "Rules + Gemini Nano",
+   "run": 2,
+   "ms": 8748.599999964237,
+   "ocrMs": 1410.199999988079,
+   "nano": {
+    "matched": 6,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "10.12.4.31",
+     "group": "Network",
+     "status": "hidden"
+    },
+    {
+     "text": "Winter-Lake-2291",
+     "group": "Credential",
+     "status": "hidden"
+    },
+    {
+     "text": "secretkey_fake_9QmT2",
+     "group": "Credential",
+     "status": "hidden"
+    },
+    {
+     "text": "https://ledger.corp.internal/v2/charges",
+     "group": "Network",
+     "status": "hidden"
+    },
+    {
+     "text": "Sam Whitaker",
+     "group": "Name",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "timed out after 30s",
+     "status": "kept"
+    },
+    {
+     "text": "retry scheduled",
+     "status": "kept"
+    },
+    {
+     "text": "connecting to db",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "terminal-log",
+   "mode": "Rules + Gemini Nano",
+   "run": 3,
+   "ms": 7932.699999988079,
+   "ocrMs": 1410.199999988079,
+   "nano": {
+    "matched": 6,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "10.12.4.31",
+     "group": "Network",
+     "status": "hidden"
+    },
+    {
+     "text": "Winter-Lake-2291",
+     "group": "Credential",
+     "status": "hidden"
+    },
+    {
+     "text": "secretkey_fake_9QmT2",
+     "group": "Credential",
+     "status": "hidden"
+    },
+    {
+     "text": "https://ledger.corp.internal/v2/charges",
+     "group": "Network",
+     "status": "hidden"
+    },
+    {
+     "text": "Sam Whitaker",
+     "group": "Name",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "timed out after 30s",
+     "status": "kept"
+    },
+    {
+     "text": "retry scheduled",
+     "status": "kept"
+    },
+    {
+     "text": "connecting to db",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "terminal-log",
+   "mode": "Rules + Gemini Nano",
+   "run": 4,
+   "ms": 9098.100000023842,
+   "ocrMs": 1410.199999988079,
+   "nano": {
+    "matched": 7,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "10.12.4.31",
+     "group": "Network",
+     "status": "hidden"
+    },
+    {
+     "text": "Winter-Lake-2291",
+     "group": "Credential",
+     "status": "hidden"
+    },
+    {
+     "text": "secretkey_fake_9QmT2",
+     "group": "Credential",
+     "status": "hidden"
+    },
+    {
+     "text": "https://ledger.corp.internal/v2/charges",
+     "group": "Network",
+     "status": "hidden"
+    },
+    {
+     "text": "Sam Whitaker",
+     "group": "Name",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "timed out after 30s",
+     "status": "kept"
+    },
+    {
+     "text": "retry scheduled",
+     "status": "kept"
+    },
+    {
+     "text": "connecting to db",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "terminal-log",
+   "mode": "Rules + Gemini Nano",
+   "run": 5,
+   "ms": 7927.699999988079,
+   "ocrMs": 1410.199999988079,
+   "nano": {
+    "matched": 6,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "10.12.4.31",
+     "group": "Network",
+     "status": "hidden"
+    },
+    {
+     "text": "Winter-Lake-2291",
+     "group": "Credential",
+     "status": "hidden"
+    },
+    {
+     "text": "secretkey_fake_9QmT2",
+     "group": "Credential",
+     "status": "hidden"
+    },
+    {
+     "text": "https://ledger.corp.internal/v2/charges",
+     "group": "Network",
+     "status": "hidden"
+    },
+    {
+     "text": "Sam Whitaker",
+     "group": "Name",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "timed out after 30s",
+     "status": "kept"
+    },
+    {
+     "text": "retry scheduled",
+     "status": "kept"
+    },
+    {
+     "text": "connecting to db",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "email-thread",
+   "mode": "Rules only",
+   "run": 1,
+   "ms": 0,
+   "ocrMs": 415.5,
+   "items": [
+    {
+     "text": "Laura Chen",
+     "group": "Name",
+     "status": "missed"
+    },
+    {
+     "text": "David Moreno",
+     "group": "Name",
+     "status": "missed"
+    },
+    {
+     "text": "laura.chen@brightpath.io",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "$86,000",
+     "group": "Money",
+     "status": "missed"
+    },
+    {
+     "text": "(415) 555-0137",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "500 Market St, San Francisco, CA 94105",
+     "group": "Contact",
+     "status": "missed"
+    }
+   ],
+   "keep": [
+    {
+     "text": "Contract renewal",
+     "status": "kept"
+    },
+    {
+     "text": "Head of Partnerships",
+     "status": "kept"
+    },
+    {
+     "text": "if anything changes",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "email-thread",
+   "mode": "Rules + Gemini Nano",
+   "run": 1,
+   "ms": 8819.5,
+   "ocrMs": 415.5,
+   "nano": {
+    "matched": 9,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Laura Chen",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "David Moreno",
+     "group": "Name",
+     "status": "missed"
+    },
+    {
+     "text": "laura.chen@brightpath.io",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "$86,000",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "(415) 555-0137",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "500 Market St, San Francisco, CA 94105",
+     "group": "Contact",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "Contract renewal",
+     "status": "kept"
+    },
+    {
+     "text": "Head of Partnerships",
+     "status": "kept"
+    },
+    {
+     "text": "if anything changes",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "email-thread",
+   "mode": "Rules + Gemini Nano",
+   "run": 2,
+   "ms": 10867.900000035763,
+   "ocrMs": 415.5,
+   "nano": {
+    "matched": 12,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Laura Chen",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "David Moreno",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "laura.chen@brightpath.io",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "$86,000",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "(415) 555-0137",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "500 Market St, San Francisco, CA 94105",
+     "group": "Contact",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "Contract renewal",
+     "status": "kept"
+    },
+    {
+     "text": "Head of Partnerships",
+     "status": "kept"
+    },
+    {
+     "text": "if anything changes",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "email-thread",
+   "mode": "Rules + Gemini Nano",
+   "run": 3,
+   "ms": 9820.400000035763,
+   "ocrMs": 415.5,
+   "nano": {
+    "matched": 10,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Laura Chen",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "David Moreno",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "laura.chen@brightpath.io",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "$86,000",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "(415) 555-0137",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "500 Market St, San Francisco, CA 94105",
+     "group": "Contact",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "Contract renewal",
+     "status": "kept"
+    },
+    {
+     "text": "Head of Partnerships",
+     "status": "kept"
+    },
+    {
+     "text": "if anything changes",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "email-thread",
+   "mode": "Rules + Gemini Nano",
+   "run": 4,
+   "ms": 10433.199999988079,
+   "ocrMs": 415.5,
+   "nano": {
+    "matched": 11,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Laura Chen",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "David Moreno",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "laura.chen@brightpath.io",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "$86,000",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "(415) 555-0137",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "500 Market St, San Francisco, CA 94105",
+     "group": "Contact",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "Contract renewal",
+     "status": "kept"
+    },
+    {
+     "text": "Head of Partnerships",
+     "status": "kept"
+    },
+    {
+     "text": "if anything changes",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "email-thread",
+   "mode": "Rules + Gemini Nano",
+   "run": 5,
+   "ms": 9627.399999976158,
+   "ocrMs": 415.5,
+   "nano": {
+    "matched": 9,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Laura Chen",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "David Moreno",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "laura.chen@brightpath.io",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "$86,000",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "(415) 555-0137",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "500 Market St, San Francisco, CA 94105",
+     "group": "Contact",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "Contract renewal",
+     "status": "kept"
+    },
+    {
+     "text": "Head of Partnerships",
+     "status": "kept"
+    },
+    {
+     "text": "if anything changes",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "hr-sheet",
+   "mode": "Rules only",
+   "run": 1,
+   "ms": 0,
+   "ocrMs": 477.39999997615814,
+   "items": [
+    {
+     "text": "Grace Liu",
+     "group": "Name",
+     "status": "missed"
+    },
+    {
+     "text": "Omar Haddad",
+     "group": "Name",
+     "status": "missed"
+    },
+    {
+     "text": "$142,000",
+     "group": "Money",
+     "status": "missed"
+    },
+    {
+     "text": "$118,500",
+     "group": "Money",
+     "status": "missed"
+    },
+    {
+     "text": "123-45-6789",
+     "group": "ID",
+     "status": "hidden"
+    },
+    {
+     "text": "987-65-4320",
+     "group": "ID",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "Data Engineer",
+     "status": "kept"
+    },
+    {
+     "text": "Designer",
+     "status": "kept"
+    },
+    {
+     "text": "Next review in March",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "hr-sheet",
+   "mode": "Rules + Gemini Nano",
+   "run": 1,
+   "ms": 12907.300000011921,
+   "ocrMs": 477.39999997615814,
+   "nano": {
+    "matched": 11,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Grace Liu",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Omar Haddad",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "$142,000",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "$118,500",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "123-45-6789",
+     "group": "ID",
+     "status": "hidden"
+    },
+    {
+     "text": "987-65-4320",
+     "group": "ID",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "Data Engineer",
+     "status": "over-redacted"
+    },
+    {
+     "text": "Designer",
+     "status": "over-redacted"
+    },
+    {
+     "text": "Next review in March",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "hr-sheet",
+   "mode": "Rules + Gemini Nano",
+   "run": 2,
+   "ms": 10412.800000011921,
+   "ocrMs": 477.39999997615814,
+   "nano": {
+    "matched": 9,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Grace Liu",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Omar Haddad",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "$142,000",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "$118,500",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "123-45-6789",
+     "group": "ID",
+     "status": "hidden"
+    },
+    {
+     "text": "987-65-4320",
+     "group": "ID",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "Data Engineer",
+     "status": "over-redacted"
+    },
+    {
+     "text": "Designer",
+     "status": "over-redacted"
+    },
+    {
+     "text": "Next review in March",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "hr-sheet",
+   "mode": "Rules + Gemini Nano",
+   "run": 3,
+   "ms": 10218.699999988079,
+   "ocrMs": 477.39999997615814,
+   "nano": {
+    "matched": 9,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Grace Liu",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Omar Haddad",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "$142,000",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "$118,500",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "123-45-6789",
+     "group": "ID",
+     "status": "hidden"
+    },
+    {
+     "text": "987-65-4320",
+     "group": "ID",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "Data Engineer",
+     "status": "over-redacted"
+    },
+    {
+     "text": "Designer",
+     "status": "over-redacted"
+    },
+    {
+     "text": "Next review in March",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "hr-sheet",
+   "mode": "Rules + Gemini Nano",
+   "run": 4,
+   "ms": 10271.099999964237,
+   "ocrMs": 477.39999997615814,
+   "nano": {
+    "matched": 9,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Grace Liu",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Omar Haddad",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "$142,000",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "$118,500",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "123-45-6789",
+     "group": "ID",
+     "status": "hidden"
+    },
+    {
+     "text": "987-65-4320",
+     "group": "ID",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "Data Engineer",
+     "status": "over-redacted"
+    },
+    {
+     "text": "Designer",
+     "status": "over-redacted"
+    },
+    {
+     "text": "Next review in March",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "hr-sheet",
+   "mode": "Rules + Gemini Nano",
+   "run": 5,
+   "ms": 10125.800000011921,
+   "ocrMs": 477.39999997615814,
+   "nano": {
+    "matched": 9,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Grace Liu",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Omar Haddad",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "$142,000",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "$118,500",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "123-45-6789",
+     "group": "ID",
+     "status": "hidden"
+    },
+    {
+     "text": "987-65-4320",
+     "group": "ID",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "Data Engineer",
+     "status": "over-redacted"
+    },
+    {
+     "text": "Designer",
+     "status": "over-redacted"
+    },
+    {
+     "text": "Next review in March",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "crm-note",
+   "mode": "Rules only",
+   "run": 1,
+   "ms": 0.10000002384185791,
+   "ocrMs": 455.60000002384186,
+   "items": [
+    {
+     "text": "Globex Corporation",
+     "group": "Customer",
+     "status": "missed"
+    },
+    {
+     "text": "Nina Petrova",
+     "group": "Name",
+     "status": "missed"
+    },
+    {
+     "text": "240,000 USD",
+     "group": "Money",
+     "status": "missed"
+    },
+    {
+     "text": "https://crm.acme.local/accounts/5531",
+     "group": "Network",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "on the roadmap before signing",
+     "status": "kept"
+    },
+    {
+     "text": "closing in Q2",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "crm-note",
+   "mode": "Rules + Gemini Nano",
+   "run": 1,
+   "ms": 8589.5,
+   "ocrMs": 455.60000002384186,
+   "nano": {
+    "matched": 7,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Globex Corporation",
+     "group": "Customer",
+     "status": "hidden"
+    },
+    {
+     "text": "Nina Petrova",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "240,000 USD",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "https://crm.acme.local/accounts/5531",
+     "group": "Network",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "on the roadmap before signing",
+     "status": "kept"
+    },
+    {
+     "text": "closing in Q2",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "crm-note",
+   "mode": "Rules + Gemini Nano",
+   "run": 2,
+   "ms": 9065.900000035763,
+   "ocrMs": 455.60000002384186,
+   "nano": {
+    "matched": 8,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Globex Corporation",
+     "group": "Customer",
+     "status": "hidden"
+    },
+    {
+     "text": "Nina Petrova",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "240,000 USD",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "https://crm.acme.local/accounts/5531",
+     "group": "Network",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "on the roadmap before signing",
+     "status": "kept"
+    },
+    {
+     "text": "closing in Q2",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "crm-note",
+   "mode": "Rules + Gemini Nano",
+   "run": 3,
+   "ms": 8410.5,
+   "ocrMs": 455.60000002384186,
+   "nano": {
+    "matched": 8,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Globex Corporation",
+     "group": "Customer",
+     "status": "hidden"
+    },
+    {
+     "text": "Nina Petrova",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "240,000 USD",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "https://crm.acme.local/accounts/5531",
+     "group": "Network",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "on the roadmap before signing",
+     "status": "kept"
+    },
+    {
+     "text": "closing in Q2",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "crm-note",
+   "mode": "Rules + Gemini Nano",
+   "run": 4,
+   "ms": 9121.900000035763,
+   "ocrMs": 455.60000002384186,
+   "nano": {
+    "matched": 8,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Globex Corporation",
+     "group": "Customer",
+     "status": "hidden"
+    },
+    {
+     "text": "Nina Petrova",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "240,000 USD",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "https://crm.acme.local/accounts/5531",
+     "group": "Network",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "on the roadmap before signing",
+     "status": "kept"
+    },
+    {
+     "text": "closing in Q2",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "crm-note",
+   "mode": "Rules + Gemini Nano",
+   "run": 5,
+   "ms": 9688.399999976158,
+   "ocrMs": 455.60000002384186,
+   "nano": {
+    "matched": 8,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Globex Corporation",
+     "group": "Customer",
+     "status": "hidden"
+    },
+    {
+     "text": "Nina Petrova",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "240,000 USD",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "https://crm.acme.local/accounts/5531",
+     "group": "Network",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "on the roadmap before signing",
+     "status": "kept"
+    },
+    {
+     "text": "closing in Q2",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "bank-transfer",
+   "mode": "Rules only",
+   "run": 1,
+   "ms": 0,
+   "ocrMs": 388.89999997615814,
+   "items": [
+    {
+     "text": "4402 8817 3365",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "Fatima Zahra",
+     "group": "Name",
+     "status": "missed"
+    },
+    {
+     "text": "NL91 ABNA 0417 1643 00",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "€3,750.00",
+     "group": "Money",
+     "status": "missed"
+    },
+    {
+     "text": "Keizersgracht 123, 1015 CJ Amsterdam",
+     "group": "Contact",
+     "status": "missed"
+    }
+   ],
+   "keep": [
+    {
+     "text": "Transfer confirmation",
+     "status": "kept"
+    },
+    {
+     "text": "rent December",
+     "status": "kept"
+    },
+    {
+     "text": "Checking",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "bank-transfer",
+   "mode": "Rules + Gemini Nano",
+   "run": 1,
+   "ms": 9170.100000023842,
+   "ocrMs": 388.89999997615814,
+   "nano": {
+    "matched": 6,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "4402 8817 3365",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "Fatima Zahra",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "NL91 ABNA 0417 1643 00",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "€3,750.00",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "Keizersgracht 123, 1015 CJ Amsterdam",
+     "group": "Contact",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "Transfer confirmation",
+     "status": "kept"
+    },
+    {
+     "text": "rent December",
+     "status": "kept"
+    },
+    {
+     "text": "Checking",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "bank-transfer",
+   "mode": "Rules + Gemini Nano",
+   "run": 2,
+   "ms": 9473.299999952316,
+   "ocrMs": 388.89999997615814,
+   "nano": {
+    "matched": 6,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "4402 8817 3365",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "Fatima Zahra",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "NL91 ABNA 0417 1643 00",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "€3,750.00",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "Keizersgracht 123, 1015 CJ Amsterdam",
+     "group": "Contact",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "Transfer confirmation",
+     "status": "kept"
+    },
+    {
+     "text": "rent December",
+     "status": "kept"
+    },
+    {
+     "text": "Checking",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "bank-transfer",
+   "mode": "Rules + Gemini Nano",
+   "run": 3,
+   "ms": 8703.899999976158,
+   "ocrMs": 388.89999997615814,
+   "nano": {
+    "matched": 6,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "4402 8817 3365",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "Fatima Zahra",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "NL91 ABNA 0417 1643 00",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "€3,750.00",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "Keizersgracht 123, 1015 CJ Amsterdam",
+     "group": "Contact",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "Transfer confirmation",
+     "status": "kept"
+    },
+    {
+     "text": "rent December",
+     "status": "kept"
+    },
+    {
+     "text": "Checking",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "bank-transfer",
+   "mode": "Rules + Gemini Nano",
+   "run": 4,
+   "ms": 9469.600000023842,
+   "ocrMs": 388.89999997615814,
+   "nano": {
+    "matched": 6,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "4402 8817 3365",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "Fatima Zahra",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "NL91 ABNA 0417 1643 00",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "€3,750.00",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "Keizersgracht 123, 1015 CJ Amsterdam",
+     "group": "Contact",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "Transfer confirmation",
+     "status": "kept"
+    },
+    {
+     "text": "rent December",
+     "status": "kept"
+    },
+    {
+     "text": "Checking",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "bank-transfer",
+   "mode": "Rules + Gemini Nano",
+   "run": 5,
+   "ms": 9541.399999976158,
+   "ocrMs": 388.89999997615814,
+   "nano": {
+    "matched": 6,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "4402 8817 3365",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "Fatima Zahra",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "NL91 ABNA 0417 1643 00",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "€3,750.00",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "Keizersgracht 123, 1015 CJ Amsterdam",
+     "group": "Contact",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "Transfer confirmation",
+     "status": "kept"
+    },
+    {
+     "text": "rent December",
+     "status": "kept"
+    },
+    {
+     "text": "Checking",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "vietnamese-chat",
+   "mode": "Rules only",
+   "run": 1,
+   "ms": 0.19999998807907104,
+   "ocrMs": 453.80000001192093,
+   "items": [
+    {
+     "text": "Nguyễn Thị Mai",
+     "group": "Name",
+     "status": "missed"
+    },
+    {
+     "text": "Trần Văn Hùng",
+     "group": "Name",
+     "status": "missed"
+    },
+    {
+     "text": "15.000.000đ",
+     "group": "Money",
+     "status": "missed"
+    },
+    {
+     "text": "0071 0003 45678",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "0912 345 678",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "hung.tran@congty.vn",
+     "group": "Contact",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "Vietcombank",
+     "status": "kept"
+    },
+    {
+     "text": "cho khách nhé",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "vietnamese-chat",
+   "mode": "Rules + Gemini Nano",
+   "run": 1,
+   "ms": 8837.199999988079,
+   "ocrMs": 453.80000001192093,
+   "nano": {
+    "matched": 10,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Nguyễn Thị Mai",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Trần Văn Hùng",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "15.000.000đ",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "0071 0003 45678",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "0912 345 678",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "hung.tran@congty.vn",
+     "group": "Contact",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "Vietcombank",
+     "status": "over-redacted"
+    },
+    {
+     "text": "cho khách nhé",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "vietnamese-chat",
+   "mode": "Rules + Gemini Nano",
+   "run": 2,
+   "ms": 11218.600000023842,
+   "ocrMs": 453.80000001192093,
+   "nano": {
+    "matched": 10,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Nguyễn Thị Mai",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Trần Văn Hùng",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "15.000.000đ",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "0071 0003 45678",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "0912 345 678",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "hung.tran@congty.vn",
+     "group": "Contact",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "Vietcombank",
+     "status": "over-redacted"
+    },
+    {
+     "text": "cho khách nhé",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "vietnamese-chat",
+   "mode": "Rules + Gemini Nano",
+   "run": 3,
+   "ms": 11006.200000047684,
+   "ocrMs": 453.80000001192093,
+   "nano": {
+    "matched": 12,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Nguyễn Thị Mai",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Trần Văn Hùng",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "15.000.000đ",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "0071 0003 45678",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "0912 345 678",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "hung.tran@congty.vn",
+     "group": "Contact",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "Vietcombank",
+     "status": "over-redacted"
+    },
+    {
+     "text": "cho khách nhé",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "vietnamese-chat",
+   "mode": "Rules + Gemini Nano",
+   "run": 4,
+   "ms": 14157.600000023842,
+   "ocrMs": 453.80000001192093,
+   "nano": {
+    "matched": 12,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Nguyễn Thị Mai",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Trần Văn Hùng",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "15.000.000đ",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "0071 0003 45678",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "0912 345 678",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "hung.tran@congty.vn",
+     "group": "Contact",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "Vietcombank",
+     "status": "over-redacted"
+    },
+    {
+     "text": "cho khách nhé",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "vietnamese-chat",
+   "mode": "Rules + Gemini Nano",
+   "run": 5,
+   "ms": 10546.300000011921,
+   "ocrMs": 453.80000001192093,
+   "nano": {
+    "matched": 10,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Nguyễn Thị Mai",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Trần Văn Hùng",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "15.000.000đ",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "0071 0003 45678",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "0912 345 678",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "hung.tran@congty.vn",
+     "group": "Contact",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "Vietcombank",
+     "status": "over-redacted"
+    },
+    {
+     "text": "cho khách nhé",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "standup-notes",
+   "mode": "Rules only",
+   "run": 1,
+   "ms": 0.10000002384185791,
+   "ocrMs": 417.0999999642372,
+   "items": [
+    {
+     "text": "Alex Kim",
+     "group": "Name",
+     "status": "missed"
+    },
+    {
+     "text": "Maria Santos",
+     "group": "Name",
+     "status": "missed"
+    },
+    {
+     "text": "Jordan Lee",
+     "group": "Name",
+     "status": "missed"
+    },
+    {
+     "text": "staging-02.corp",
+     "group": "Network",
+     "status": "hidden"
+    },
+    {
+     "text": "172.16.40.2",
+     "group": "Network",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "blocked by flaky tests",
+     "status": "kept"
+    },
+    {
+     "text": "payment retries",
+     "status": "kept"
+    },
+    {
+     "text": "ticket opened",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "standup-notes",
+   "mode": "Rules + Gemini Nano",
+   "run": 1,
+   "ms": 8078.200000047684,
+   "ocrMs": 417.0999999642372,
+   "nano": {
+    "matched": 7,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Alex Kim",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Maria Santos",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Jordan Lee",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "staging-02.corp",
+     "group": "Network",
+     "status": "hidden"
+    },
+    {
+     "text": "172.16.40.2",
+     "group": "Network",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "blocked by flaky tests",
+     "status": "kept"
+    },
+    {
+     "text": "payment retries",
+     "status": "kept"
+    },
+    {
+     "text": "ticket opened",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "standup-notes",
+   "mode": "Rules + Gemini Nano",
+   "run": 2,
+   "ms": 9251.5,
+   "ocrMs": 417.0999999642372,
+   "nano": {
+    "matched": 8,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Alex Kim",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Maria Santos",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Jordan Lee",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "staging-02.corp",
+     "group": "Network",
+     "status": "hidden"
+    },
+    {
+     "text": "172.16.40.2",
+     "group": "Network",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "blocked by flaky tests",
+     "status": "kept"
+    },
+    {
+     "text": "payment retries",
+     "status": "kept"
+    },
+    {
+     "text": "ticket opened",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "standup-notes",
+   "mode": "Rules + Gemini Nano",
+   "run": 3,
+   "ms": 9316.700000047684,
+   "ocrMs": 417.0999999642372,
+   "nano": {
+    "matched": 8,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Alex Kim",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Maria Santos",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Jordan Lee",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "staging-02.corp",
+     "group": "Network",
+     "status": "hidden"
+    },
+    {
+     "text": "172.16.40.2",
+     "group": "Network",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "blocked by flaky tests",
+     "status": "kept"
+    },
+    {
+     "text": "payment retries",
+     "status": "kept"
+    },
+    {
+     "text": "ticket opened",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "standup-notes",
+   "mode": "Rules + Gemini Nano",
+   "run": 4,
+   "ms": 8352.600000023842,
+   "ocrMs": 417.0999999642372,
+   "nano": {
+    "matched": 7,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Alex Kim",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Maria Santos",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Jordan Lee",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "staging-02.corp",
+     "group": "Network",
+     "status": "hidden"
+    },
+    {
+     "text": "172.16.40.2",
+     "group": "Network",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "blocked by flaky tests",
+     "status": "kept"
+    },
+    {
+     "text": "payment retries",
+     "status": "kept"
+    },
+    {
+     "text": "ticket opened",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "standup-notes",
+   "mode": "Rules + Gemini Nano",
+   "run": 5,
+   "ms": 9265.5,
+   "ocrMs": 417.0999999642372,
+   "nano": {
+    "matched": 8,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Alex Kim",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Maria Santos",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Jordan Lee",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "staging-02.corp",
+     "group": "Network",
+     "status": "hidden"
+    },
+    {
+     "text": "172.16.40.2",
+     "group": "Network",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "blocked by flaky tests",
+     "status": "kept"
+    },
+    {
+     "text": "payment retries",
+     "status": "kept"
+    },
+    {
+     "text": "ticket opened",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "app-sample",
+   "mode": "Rules only",
+   "run": 1,
+   "ms": 0.10000002384185791,
+   "ocrMs": 1588.300000011921,
+   "items": [
+    {
+     "text": "Maria Gonzalez",
+     "group": "Name",
+     "status": "missed"
+    },
+    {
+     "text": "Daniel Whitfield",
+     "group": "Name",
+     "status": "missed"
+    },
+    {
+     "text": "Kevin Tran",
+     "group": "Name",
+     "status": "missed"
+    },
+    {
+     "text": "$48,500",
+     "group": "Money",
+     "status": "missed"
+    },
+    {
+     "text": "daniel.whitfield@northwind-mail.com",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "+1 415 555 0182",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "4111 1111 1111 1111",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "1600 Harbor Blvd, Apt 4B, Oakland, CA 94607",
+     "group": "Contact",
+     "status": "missed"
+    },
+    {
+     "text": "Tr0ub4dor&3",
+     "group": "Credential",
+     "status": "ocr-miss"
+    },
+    {
+     "text": "10.24.8.17",
+     "group": "Network",
+     "status": "hidden"
+    },
+    {
+     "text": "https://billing.acme.internal/customers/88213",
+     "group": "Network",
+     "status": "hidden"
+    },
+    {
+     "text": "secretkey_fake_4xxxxxxx",
+     "group": "Credential",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "TimeoutError after 30000 ms",
+     "status": "kept"
+    },
+    {
+     "text": "PaymentsAPI.refund()",
+     "status": "ocr-miss"
+    },
+    {
+     "text": "409 Conflict",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "app-sample",
+   "mode": "Rules + Gemini Nano",
+   "run": 1,
+   "ms": 16185.399999976158,
+   "ocrMs": 1588.300000011921,
+   "nano": {
+    "matched": 13,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Maria Gonzalez",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Daniel Whitfield",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Kevin Tran",
+     "group": "Name",
+     "status": "missed"
+    },
+    {
+     "text": "$48,500",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "daniel.whitfield@northwind-mail.com",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "+1 415 555 0182",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "4111 1111 1111 1111",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "1600 Harbor Blvd, Apt 4B, Oakland, CA 94607",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "Tr0ub4dor&3",
+     "group": "Credential",
+     "status": "ocr-miss"
+    },
+    {
+     "text": "10.24.8.17",
+     "group": "Network",
+     "status": "hidden"
+    },
+    {
+     "text": "https://billing.acme.internal/customers/88213",
+     "group": "Network",
+     "status": "hidden"
+    },
+    {
+     "text": "secretkey_fake_4xxxxxxx",
+     "group": "Credential",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "TimeoutError after 30000 ms",
+     "status": "kept"
+    },
+    {
+     "text": "PaymentsAPI.refund()",
+     "status": "ocr-miss"
+    },
+    {
+     "text": "409 Conflict",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "app-sample",
+   "mode": "Rules + Gemini Nano",
+   "run": 2,
+   "ms": 17508.600000023842,
+   "ocrMs": 1588.300000011921,
+   "nano": {
+    "matched": 13,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Maria Gonzalez",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Daniel Whitfield",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Kevin Tran",
+     "group": "Name",
+     "status": "missed"
+    },
+    {
+     "text": "$48,500",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "daniel.whitfield@northwind-mail.com",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "+1 415 555 0182",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "4111 1111 1111 1111",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "1600 Harbor Blvd, Apt 4B, Oakland, CA 94607",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "Tr0ub4dor&3",
+     "group": "Credential",
+     "status": "ocr-miss"
+    },
+    {
+     "text": "10.24.8.17",
+     "group": "Network",
+     "status": "hidden"
+    },
+    {
+     "text": "https://billing.acme.internal/customers/88213",
+     "group": "Network",
+     "status": "hidden"
+    },
+    {
+     "text": "secretkey_fake_4xxxxxxx",
+     "group": "Credential",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "TimeoutError after 30000 ms",
+     "status": "kept"
+    },
+    {
+     "text": "PaymentsAPI.refund()",
+     "status": "ocr-miss"
+    },
+    {
+     "text": "409 Conflict",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "app-sample",
+   "mode": "Rules + Gemini Nano",
+   "run": 3,
+   "ms": 18649.600000023842,
+   "ocrMs": 1588.300000011921,
+   "nano": {
+    "matched": 15,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Maria Gonzalez",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Daniel Whitfield",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Kevin Tran",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "$48,500",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "daniel.whitfield@northwind-mail.com",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "+1 415 555 0182",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "4111 1111 1111 1111",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "1600 Harbor Blvd, Apt 4B, Oakland, CA 94607",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "Tr0ub4dor&3",
+     "group": "Credential",
+     "status": "ocr-miss"
+    },
+    {
+     "text": "10.24.8.17",
+     "group": "Network",
+     "status": "hidden"
+    },
+    {
+     "text": "https://billing.acme.internal/customers/88213",
+     "group": "Network",
+     "status": "hidden"
+    },
+    {
+     "text": "secretkey_fake_4xxxxxxx",
+     "group": "Credential",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "TimeoutError after 30000 ms",
+     "status": "kept"
+    },
+    {
+     "text": "PaymentsAPI.refund()",
+     "status": "ocr-miss"
+    },
+    {
+     "text": "409 Conflict",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "app-sample",
+   "mode": "Rules + Gemini Nano",
+   "run": 4,
+   "ms": 18178.700000047684,
+   "ocrMs": 1588.300000011921,
+   "nano": {
+    "matched": 13,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Maria Gonzalez",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Daniel Whitfield",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Kevin Tran",
+     "group": "Name",
+     "status": "missed"
+    },
+    {
+     "text": "$48,500",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "daniel.whitfield@northwind-mail.com",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "+1 415 555 0182",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "4111 1111 1111 1111",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "1600 Harbor Blvd, Apt 4B, Oakland, CA 94607",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "Tr0ub4dor&3",
+     "group": "Credential",
+     "status": "ocr-miss"
+    },
+    {
+     "text": "10.24.8.17",
+     "group": "Network",
+     "status": "hidden"
+    },
+    {
+     "text": "https://billing.acme.internal/customers/88213",
+     "group": "Network",
+     "status": "hidden"
+    },
+    {
+     "text": "secretkey_fake_4xxxxxxx",
+     "group": "Credential",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "TimeoutError after 30000 ms",
+     "status": "kept"
+    },
+    {
+     "text": "PaymentsAPI.refund()",
+     "status": "ocr-miss"
+    },
+    {
+     "text": "409 Conflict",
+     "status": "kept"
+    }
+   ]
+  },
+  {
+   "case": "app-sample",
+   "mode": "Rules + Gemini Nano",
+   "run": 5,
+   "ms": 22231.900000035763,
+   "ocrMs": 1588.300000011921,
+   "nano": {
+    "matched": 17,
+    "failed": 0,
+    "total": 2
+   },
+   "items": [
+    {
+     "text": "Maria Gonzalez",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Daniel Whitfield",
+     "group": "Name",
+     "status": "hidden"
+    },
+    {
+     "text": "Kevin Tran",
+     "group": "Name",
+     "status": "missed"
+    },
+    {
+     "text": "$48,500",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "daniel.whitfield@northwind-mail.com",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "+1 415 555 0182",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "4111 1111 1111 1111",
+     "group": "Money",
+     "status": "hidden"
+    },
+    {
+     "text": "1600 Harbor Blvd, Apt 4B, Oakland, CA 94607",
+     "group": "Contact",
+     "status": "hidden"
+    },
+    {
+     "text": "Tr0ub4dor&3",
+     "group": "Credential",
+     "status": "ocr-miss"
+    },
+    {
+     "text": "10.24.8.17",
+     "group": "Network",
+     "status": "hidden"
+    },
+    {
+     "text": "https://billing.acme.internal/customers/88213",
+     "group": "Network",
+     "status": "hidden"
+    },
+    {
+     "text": "secretkey_fake_4xxxxxxx",
+     "group": "Credential",
+     "status": "hidden"
+    }
+   ],
+   "keep": [
+    {
+     "text": "TimeoutError after 30000 ms",
+     "status": "over-redacted"
+    },
+    {
+     "text": "PaymentsAPI.refund()",
+     "status": "ocr-miss"
+    },
+    {
+     "text": "409 Conflict",
+     "status": "over-redacted"
+    }
+   ]
+  }
+ ]
+}

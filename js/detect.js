@@ -74,6 +74,8 @@ const RULES = [
   { cat: 'CREDENTIAL', re: /\bxox[abprs]-[A-Za-z0-9-]{10,}/g },
   { cat: 'CREDENTIAL', re: /\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}/g },
   { cat: 'CREDENTIAL', re: /\bBearer\s+([A-Za-z0-9._~+/-]{16,}=*)/g, group: 1 },
+  // Chat message headers (Slack, Teams, Messenger…): "Firstname Lastname  10:45 AM" or "… - 14:32".
+  { cat: 'PERSON_NAME', re: /(?<![\p{L}\p{N}])(\p{Lu}[\p{Ll}'’-]+(?: \p{Lu}[\p{Ll}'’-]+){1,2})[ \t]+(?:[-–—·•|][ \t]+)?\d{1,2}:\d{2}(?:[ \t]?[AaPp]\.?[Mm]\.?)?(?![\p{L}\p{N}])/gu, group: 1 },
   { cat: 'CREDENTIAL', re: /\b(?:password|passwd|pwd|passcode|pin|otp|secret|token|api[ _-]?key)\s*[:=]\s*(\S{3,})/gi, group: 1 },
   { cat: 'ID_NUMBER', re: /\b\d{3}-\d{2}-\d{4}\b/g },
   { cat: 'ACCOUNT_NUMBER', re: /\b[A-Z]{2}\d{2}(?:[ ]?[A-Z0-9]{4}){3,7}(?:[ ]?[A-Z0-9]{1,4})?\b/g },

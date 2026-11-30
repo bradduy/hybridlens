@@ -4,8 +4,8 @@
 // privacy receipt. The original image and its OCR text never leave this tab.
 
 import * as AI from './js/ai.js';
-import { buildDocument, detectWithRules, locate, mergeFindings, boxesFor, isHarmless, candidates, CATEGORIES } from './js/detect.js';
-import { recognize } from './js/ocr.js';
+import { CATEGORIES } from './js/detect.js';
+import { readText, detectPrivate } from './js/scan.js';
 import { drawSample, SAMPLE_QUESTION } from './js/sample.js';
 
 const $ = id => document.getElementById(id);
@@ -129,42 +129,25 @@ $('scanBtn').addEventListener('click', async () => {
   const t0 = performance.now();
   try {
     status.textContent = 'Reading text on this device (OCR)…';
-    const page = await recognize(state.source, state.width, state.height, m => {
+    const doc = await readText(state.source, state.width, state.height, m => {
       if (m.status === 'recognizing text') status.textContent = `Reading text on this device (OCR) ${Math.round(m.progress * 100)}%`;
       else if (m.status) status.textContent = `OCR: ${m.status}…`;
     });
-    const doc = buildDocument(page);
     state.doc = doc;
 
-    let found = detectWithRules(doc);
-    let aiNote = '';
     await refreshDeviceChip();
-    if (firebaseReady && state.deviceAI === 'available') {
-      try {
-        // Candidates already covered by a rule don't need the model's opinion.
-        const ruled = new Set(found.flatMap(f => f.words));
-        const cands = candidates(doc).filter(c => !c.words.every(w => ruled.has(w)));
-        const { items, failed, total } = await AI.scanOnDevice(doc.lines, $('policy').value.trim(), cands,
-          (i, n) => { status.textContent = `Gemini Nano is checking the text on this device (step ${i}/${n})…`; });
-        if (failed === total) throw new Error('every on-device step failed');
-        let matched = 0;
-        for (const it of items) {
-          if (isHarmless(it.text)) continue;
-          for (const words of locate(doc, it.text)) {
-            found.push({ category: it.category, text: it.text, words, source: 'ai' });
-            matched++;
-          }
-        }
-        aiNote = ` Gemini Nano (on-device) flagged ${matched}.`
-          + (failed ? ` ${failed} of ${total} on-device steps failed, so check the list carefully.` : '');
-      } catch (e) {
-        aiNote = ` Gemini Nano scan failed (${e.message}); used the rule engine only.`;
-      }
-    } else {
-      aiNote = ' Gemini Nano is not available here, so your plain-language rules were not applied (rule engine only).';
-    }
+    const useNano = firebaseReady && state.deviceAI === 'available';
+    const { findings, nano } = await detectPrivate(doc, $('policy').value.trim(), {
+      useNano,
+      onStep: (i, n) => { status.textContent = `Gemini Nano is checking the text on this device (step ${i}/${n})…`; },
+    });
+    let aiNote;
+    if (!nano) aiNote = ' Gemini Nano is not available here, so your plain-language rules were not applied (rule engine only).';
+    else if (nano.error) aiNote = ` Gemini Nano scan failed (${nano.error}); used the rule engine only.`;
+    else aiNote = ` Gemini Nano (on-device) flagged ${nano.matched}.`
+      + (nano.failed ? ` ${nano.failed} of ${nano.total} on-device steps failed, so check the list carefully.` : '');
 
-    state.findings = mergeFindings(found).map(f => ({ ...f, enabled: true, boxes: boxesFor(doc, f) }));
+    state.findings = findings.map(f => ({ ...f, enabled: true }));
     const secs = ((performance.now() - t0) / 1000).toFixed(1);
     status.textContent = `Found ${state.findings.length} item(s) to hide in ${secs}s.${aiNote} Nothing left this device.`;
     $('stepReview').hidden = false;

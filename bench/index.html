@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScreenGuard benchmark</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Geist+Mono&display=swap">
+<style>
+  :root { --bg: #fff; --ink: #18181b; --muted: #71717a; --border: #e4e4e7; --surface: #fafafa; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #09090b; --ink: #fafafa; --muted: #a1a1aa; --border: #27272a; --surface: #131316; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 Geist, system-ui, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+  h1 { letter-spacing: -0.03em; margin: 0 0 0.3rem; }
+  p { color: var(--muted); max-width: 70ch; }
+  .row { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; margin: 1rem 0; }
+  button, input { font: inherit; height: 36px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); padding: 0 0.9rem; }
+  button.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; cursor: pointer; }
+  input { width: 4.5rem; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.9rem; }
+  th, td { border-bottom: 1px solid var(--border); padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  pre { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem; max-height: 260px; overflow: auto; font: 12px "Geist Mono", monospace; }
+  #cases canvas { width: 100%; border: 1px solid var(--border); border-radius: 8px; margin-top: 0.6rem; }
+  h3 { margin: 1.2rem 0 0.3rem; font-size: 1rem; }
+  ul { margin: 0; padding-left: 1.2rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>ScreenGuard benchmark</h1>
+  <p>Runs ScreenGuard's real detection pipeline on 11 fictional, labelled screenshots, entirely on this device:
+    the rule engine alone, and rules plus Gemini Nano (repeated, because Nano's output varies).
+    Needs Chrome with Gemini Nano available; without it only the rule engine is measured.</p>
+  <div class="row">
+    <label>Runs with Nano per screenshot <input id="runs" type="number" min="1" max="10" value="3"></label>
+    <button class="primary" id="runBtn">Run benchmark</button>
+    <button id="preview">Show test screenshots</button>
+  </div>
+  <div id="summary"></div>
+  <div id="details"></div>
+  <h3>Log</h3>
+  <pre id="log"></pre>
+  <h3>Raw results (JSON)</h3>
+  <pre id="json"></pre>
+  <div id="cases"></div>
+</main>
+<script type="module" src="bench.js"></script>
+</body>
+</html>
