@@ -5,6 +5,7 @@ Gemini Nano on your device finds and blacks out names, keys, account numbers and
 say, so the cloud AI only ever receives the redacted copy.
 
 [![Live demo](https://img.shields.io/badge/live%20demo-bradduy.github.io%2Fhybridlens-18181b)](https://bradduy.github.io/hybridlens/)
+[![Demo video](https://img.shields.io/badge/demo%20video-YouTube%202%3A35-red)](https://youtu.be/BBnfj_aVgmA)
 [![Firebase AI Logic](https://img.shields.io/badge/Firebase%20AI%20Logic-hybrid%20inference-ffa000)](https://firebase.google.com/docs/ai-logic)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
@@ -12,6 +13,11 @@ Built for the [#BuildHybridAI Hackathon](https://firebasehybridaihackathon.devpo
 **Web / Chrome** track.
 
 ![ScreenGuard home page: paste a screenshot, Gemini Nano hides what's private on the device](docs/screenshots/hero.png)
+
+**▶ Watch the 2:35 demo:** the live app in Chrome, the on-device scan, the cloud answer, the offline fallback
+and the benchmark.
+
+[![ScreenGuard demo video on YouTube](https://img.youtube.com/vi/BBnfj_aVgmA/maxresdefault.jpg)](https://youtu.be/BBnfj_aVgmA)
 
 | | |
 |---|---|
