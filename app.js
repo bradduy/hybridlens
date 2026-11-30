@@ -66,6 +66,14 @@ $('enableDevice').addEventListener('click', async () => {
   refreshDeviceChip();
 });
 
+// ---------- Theme ----------
+$('themeBtn').addEventListener('click', () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+  try { localStorage.setItem('sg-theme', root.dataset.theme); } catch {}
+});
+
 // ---------- Step 1: input ----------
 async function loadImage(source) {
   let bmp = source;
@@ -77,13 +85,16 @@ async function loadImage(source) {
   c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
   c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
   Object.assign(state, { source: c, width: c.width, height: c.height, doc: null, findings: [], manual: [] });
-  $('stepPolicy').hidden = false;
-  $('stepReview').hidden = false;
+  $('workspace').hidden = false;
+  $('stepReview').hidden = true;
   $('stepAsk').hidden = true;
+  $('answerWrap').hidden = true;
+  $('routeBadge').hidden = true;
+  $('askStatus').textContent = '';
   $('findings').innerHTML = '';
-  $('scanStatus').textContent = 'Ready. Nothing has been sent anywhere.';
+  $('scanStatus').textContent = 'Ready to scan. Nothing has been sent anywhere.';
   draw();
-  $('stepPolicy').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 $('fileInput').addEventListener('change', e => e.target.files[0] && loadImage(e.target.files[0]));
@@ -114,6 +125,7 @@ $('scanBtn').addEventListener('click', async () => {
   const btn = $('scanBtn');
   const status = $('scanStatus');
   btn.disabled = true;
+  $('stage').classList.add('busy');
   const t0 = performance.now();
   try {
     status.textContent = 'Reading text on this device (OCR)…';
@@ -153,14 +165,16 @@ $('scanBtn').addEventListener('click', async () => {
     state.findings = mergeFindings(found).map(f => ({ ...f, enabled: true, boxes: boxesFor(doc, f) }));
     const secs = ((performance.now() - t0) / 1000).toFixed(1);
     status.textContent = `Found ${state.findings.length} item(s) to hide in ${secs}s.${aiNote} Nothing left this device.`;
+    $('stepReview').hidden = false;
+    $('stepAsk').hidden = false;
     renderFindings();
     draw();
-    $('stepAsk').hidden = false;
-    $('stepReview').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('stepReview').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   } catch (e) {
     status.textContent = `Scan failed: ${e.message}`;
   } finally {
     btn.disabled = false;
+    $('stage').classList.remove('busy');
   }
 });
 
@@ -206,23 +220,27 @@ function renderFindings() {
     const src = [...f.sources].map(s => s === 'ai' ? '<span class="src ai">Gemini Nano</span>' : '<span class="src rule">Rule</span>').join('');
     li.innerHTML = `<label><input type="checkbox" ${f.enabled ? 'checked' : ''} data-i="${i}">
       <span class="cat">${CATEGORIES[f.category] || f.category}</span>
-      <span class="val"></span>${src}</label>`;
+      <span class="val"></span><span class="srcs">${src}</span></label>`;
     li.querySelector('.val').textContent = f.text;
     ul.appendChild(li);
   });
   state.manual.forEach((m, i) => {
     const li = document.createElement('li');
     li.innerHTML = `<label><input type="checkbox" ${m.enabled ? 'checked' : ''} data-m="${i}">
-      <span class="cat">Manual</span><span class="val">area you drew</span><span class="src rule">You</span></label>`;
+      <span class="cat">Manual</span><span class="val">Area you drew</span><span class="srcs"><span class="src rule">You</span></span></label>`;
     ul.appendChild(li);
   });
-  if (!ul.children.length) ul.innerHTML = '<li class="hint">Nothing detected. Drag on the image to hide areas yourself.</li>';
+  if (!ul.children.length) ul.innerHTML = '<li class="hint">Nothing detected. Drag across the image to hide areas yourself.</li>';
+  const on = state.findings.filter(f => f.enabled).length + state.manual.filter(m => m.enabled).length;
+  const total = state.findings.length + state.manual.length;
+  $('findingsCount').textContent = total ? `${on} of ${total} hidden` : '';
 }
 
 $('findings').addEventListener('change', e => {
   const t = e.target;
   if (t.dataset.i !== undefined) state.findings[+t.dataset.i].enabled = t.checked;
   if (t.dataset.m !== undefined) state.manual[+t.dataset.m].enabled = t.checked;
+  renderFindings();
   draw();
 });
 $('cloudView').addEventListener('change', () => draw());
@@ -322,6 +340,7 @@ $('askBtn').addEventListener('click', async () => {
   if (!firebaseReady) { $('askStatus').textContent = 'Configure Firebase (firebase-config.js) to use this step.'; return; }
   const btn = $('askBtn');
   btn.disabled = true;
+  $('stepAsk').classList.add('busy');
   $('routeBadge').hidden = true;
   $('askStatus').textContent = navigator.onLine ? 'Sending the redacted image…' : 'Offline — trying Gemini Nano on this device…';
   try {
@@ -352,5 +371,6 @@ $('askBtn').addEventListener('click', async () => {
     $('askStatus').textContent = `Request failed: ${e.message}`;
   } finally {
     btn.disabled = false;
+    $('stepAsk').classList.remove('busy');
   }
 });

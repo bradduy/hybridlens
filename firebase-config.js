@@ -19,7 +19,7 @@ export const firebaseConfig = {
 //   tokens. Use it for local development; anyone who has it can pass App Check, so prefer
 //   reCAPTCHA for the public site.
 export const appCheckConfig = {
-  recaptchaSiteKey: '',
+  recaptchaSiteKey: '6LcCQTouAAAAAJlSdeWxymaFrpRvVjvPPSxGc92J',
   debugToken: '',
 };
 
