@@ -3,74 +3,94 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HybridLens — Hybrid AI Image Understanding</title>
+<title>ScreenGuard — privacy firewall for AI</title>
+<meta name="description" content="ScreenGuard checks your screenshot with an AI on your own device and hides private data before any cloud AI sees it. Built with Firebase AI Logic hybrid inference.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <h1>🔍 HybridLens</h1>
-  <p class="tagline">Private-by-default image understanding. On-device first, cloud only when it helps.</p>
+  <h1><span class="logo" aria-hidden="true">🛡️</span> ScreenGuard</h1>
+  <p class="tagline">The privacy firewall for the AI-agent era. An AI on <em>your</em> device hides what's private
+    in a screenshot, so the cloud AI only ever sees what it needs.</p>
+  <div class="status-row" aria-live="polite">
+    <span class="chip" id="chipFirebase">Firebase AI Logic: …</span>
+    <span class="chip" id="chipDevice">On-device AI: checking…</span>
+    <button class="btn small" id="enableDevice" hidden>Enable on-device AI</button>
+  </div>
+  <p class="setup-note" id="setupNote" hidden></p>
 </header>
 
 <main>
-  <section class="card">
-    <h2>1. Pick an image</h2>
-    <div id="dropzone">
-      <p>Drop an image here, or</p>
-      <label class="btn" for="fileInput">Choose image</label>
-      <input type="file" id="fileInput" accept="image/*" hidden>
-      <p class="hint">Try one of the samples:</p>
-      <div id="samples">
-        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=200" alt="Sample: a cat" data-sample crossorigin="anonymous">
-        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=200" alt="Sample: a plate of food" data-sample crossorigin="anonymous">
-        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=200" alt="Sample: a foggy mountain landscape" data-sample crossorigin="anonymous">
+  <section class="card" id="stepInput">
+    <h2><span class="num">1</span> Add a screenshot</h2>
+    <div id="dropzone" tabindex="0">
+      <p><strong>Paste</strong> (Ctrl/⌘+V), drop an image here, or</p>
+      <div class="row center">
+        <label class="btn" for="fileInput">Choose image</label>
+        <button class="btn" id="sampleBtn">Use the sample screenshot</button>
       </div>
-    </div>
-    <div id="previewWrap" hidden>
-      <img id="preview" alt="Selected image preview">
+      <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp" hidden>
+      <p class="hint">The image stays in this browser tab. Text is read locally with OCR (WebAssembly).</p>
     </div>
   </section>
 
-  <section class="card">
-    <h2>2. Hybrid inference</h2>
-    <p class="explainer">
-      <strong>Step A — On-device:</strong> a vision model (ViT-GPT2) runs 100% in your browser via
-      Transformers.js / WebAssembly. Your image never leaves the device.<br>
-      <strong>Step B — Cloud (optional):</strong> if you add a Gemini API key, the on-device caption is sent
-      (text only, not the image) to Gemini in the cloud to produce a richer description, alt text and tags.
-      Offline or no key? The on-device result stands on its own — that is the hybrid fallback.
-    </p>
-    <label for="apiKey">Gemini API key (optional, stored only in this browser tab)</label>
-    <input type="password" id="apiKey" placeholder="AIza… (from Google AI Studio)" autocomplete="off">
+  <section class="card" id="stepPolicy" hidden>
+    <h2><span class="num">2</span> Your privacy rules <span class="meta">— enforced by Gemini Nano, on this device</span></h2>
+    <p class="hint">Write rules in plain language. Personal data, passwords, keys and account numbers are always hidden.</p>
+    <textarea id="policy" rows="3">Also hide customer names, prices and contract values, and any internal hostnames or URLs.</textarea>
+    <div class="chips" id="policyPresets">
+      <button class="chip-btn" data-rule="Hide the names of everyone in the screenshot, including coworkers.">Hide coworker names</button>
+      <button class="chip-btn" data-rule="Hide all money amounts, prices and contract values.">Hide money amounts</button>
+      <button class="chip-btn" data-rule="Hide project codenames and unreleased product names.">Hide codenames</button>
+      <button class="chip-btn" data-rule="Hide the names of companies and customers' organisations.">Hide company names</button>
+    </div>
     <div class="row">
-      <button id="runBtn" class="btn primary" disabled>Run hybrid analysis</button>
-      <span id="routeBadge" class="badge" hidden></span>
+      <button class="btn primary" id="scanBtn">Scan on this device</button>
+      <span class="status" id="scanStatus"></span>
     </div>
-    <p id="status" class="status"></p>
   </section>
 
-  <section class="card" id="resultsCard" hidden>
-    <h2>3. Results</h2>
-    <div class="result-block">
-      <h3>On-device caption <span id="deviceMeta" class="meta"></span></h3>
-      <p id="deviceCaption" class="result-text">—</p>
+  <section class="card" id="stepReview" hidden>
+    <h2><span class="num">3</span> Review what gets hidden</h2>
+    <p class="hint">Click a box to show/hide it. Drag on the image to hide anything else.</p>
+    <div class="row">
+      <label class="toggle"><input type="checkbox" id="cloudView"> Show exactly what the cloud will see</label>
     </div>
-    <div class="result-block" id="cloudBlock" hidden>
-      <h3>Cloud-enhanced description <span id="cloudMeta" class="meta"></span></h3>
-      <p id="cloudText" class="result-text">—</p>
-      <h4>Alt text</h4>
-      <p id="cloudAlt" class="result-text">—</p>
-      <h4>Tags</h4>
-      <p id="cloudTags" class="result-text">—</p>
+    <div class="canvas-wrap"><canvas id="editor" aria-label="Screenshot with redaction boxes"></canvas></div>
+    <ul id="findings" class="findings"></ul>
+    <div class="row">
+      <button class="btn" id="copyBtn">Copy redacted image</button>
+      <button class="btn" id="downloadBtn">Download redacted image</button>
+      <span class="status" id="copyStatus"></span>
     </div>
-    <p id="fallbackNote" class="hint" hidden></p>
+  </section>
+
+  <section class="card" id="stepAsk" hidden>
+    <h2><span class="num">4</span> Ask the cloud AI — safely</h2>
+    <p class="hint">Only the redacted image and your question are sent. If the cloud is unreachable,
+      Firebase AI Logic falls back to Gemini Nano on this device.</p>
+    <textarea id="question" rows="2"></textarea>
+    <div class="chips" id="questionPresets">
+      <button class="chip-btn">Summarize this screenshot.</button>
+      <button class="chip-btn">Explain the error and suggest a fix.</button>
+      <button class="chip-btn">Draft a short reply to this message.</button>
+      <button class="chip-btn">Turn this into a bug report.</button>
+    </div>
+    <div class="row">
+      <button class="btn primary" id="askBtn">Send redacted image</button>
+      <span id="routeBadge" class="badge" hidden></span>
+      <span class="status" id="askStatus"></span>
+    </div>
+    <div id="answerWrap" hidden>
+      <div id="answer" class="answer"></div>
+      <div class="receipt" id="receipt"></div>
+    </div>
   </section>
 </main>
 
 <footer>
-  <p>Built for the #BuildHybridAI Hackathon (Google × Firebase) on Devpost.
-     On-device model: Xenova/vit-gpt2-image-captioning via Transformers.js.
-     Cloud model: Gemini 2.5 Flash via the Gemini API. No image is uploaded anywhere by this app.</p>
+  <p>ScreenGuard · built for #BuildHybridAI with Firebase AI Logic hybrid inference
+    (Gemini Nano in Chrome on the device, Gemini in the cloud). Open source under Apache-2.0.</p>
 </footer>
 
 <script type="module" src="app.js"></script>

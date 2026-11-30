@@ -117,6 +117,12 @@ offline and hands long documents to the cloud.
 
 ## 6. What this means for HybridLens (our entry — Web/Chrome platform)
 
+> **Update (Nov 30, 2026):** the entry pivoted to **ScreenGuard**, a privacy firewall for AI:
+> Gemini Nano scans a screenshot on the device (`ONLY_ON_DEVICE`, no cloud fallback by design) and
+> hides private data using the user's plain-language rules; only the redacted image goes to Gemini in
+> the cloud (`PREFER_IN_CLOUD`, falling back to Nano offline). See README.md. The original HybridLens
+> plan below is kept for reference.
+
 Current state: HybridLens v1 demonstrates the hybrid *pattern* (on-device captioning in
 the browser + optional cloud enhancement + fallback badge), but its AI does **not** run on
 Firebase AI Logic yet — that is the gap to close before submitting.

@@ -1,58 +1,100 @@
-# HybridLens — Hybrid AI Image Understanding
+# ScreenGuard — the privacy firewall for the AI-agent era
 
-**Private-by-default image understanding. On-device first, cloud only when it helps.**
+**An AI on your device hides what's private in a screenshot, so the cloud AI only ever sees what it needs.**
 
-Built for the [#BuildHybridAI Hackathon](https://firebasehybridaihackathon.devpost.com/) (Google × Firebase) on Devpost.
+Built for the [#BuildHybridAI Hackathon](https://firebasehybridaihackathon.devpost.com/) (Google × Firebase) ·
+Platform: **Web (Chrome desktop)** · AI: **Firebase AI Logic hybrid inference** (Gemini Nano on-device + Gemini in the cloud)
 
-## The idea
+- Live demo: https://bradduy.github.io/hybridlens/
+- License: Apache-2.0
 
-Most AI image tools upload your photo to a server before they can say anything about it.
-HybridLens flips that around with a **hybrid inference** pattern:
+## The problem
 
-1. **On-device first.** A vision model (ViT-GPT2 image captioning) runs 100% in the browser
-   via [Transformers.js](https://github.com/xenova/transformers.js) and WebAssembly.
-   The image never leaves the device — it works offline, costs nothing per request,
-   and keeps private photos private.
-2. **Cloud when it helps.** If the user provides a Gemini API key, the *text caption only*
-   (never the image) is sent to **Gemini 2.5 Flash** in the cloud, which expands it into a
-   rich description, accessibility alt text, and tags.
-3. **Graceful fallback.** Offline? No key? Cloud error? The on-device result stands on its
-   own. The UI shows which route served the answer: `ON-DEVICE ONLY`,
-   `HYBRID (DEVICE → CLOUD)`, or `ON-DEVICE (CLOUD FALLBACK)`.
+Screenshots are now the main way people *and* AI agents show a screen to a cloud model, and they
+capture far more than the task needs:
 
-## Why hybrid?
+- **PixelLeak (Sep 2026):** AI coding agents pushed 13,000+ internal screenshots from 300+ companies
+  to public GitHub repos, including customer billing records — unnoticed by security teams
+  ([Help Net Security](https://www.helpnetsecurity.com/2026/09/30/ai-coding-agents-github-screenshot-leak/)).
+- **Shadow AI:** images are the second most common data type in uploads to generative-AI tools
+  flagged by DLP (Verizon DBIR 2026, via [The Register](https://www.theregister.com/ai-ml/2026/05/19/shadow-ai-surges-in-the-workplace/5242868));
+  the average organization sees ~223 sensitive-data-to-AI incidents per month
+  ([Netskope via TechRadar](https://www.techradar.com/pro/security/average-organization-now-reporting-over-200-genai-related-data-policy-violations-each-month)).
+- **Everyone does it:** 1 in 5 Americans say they've accidentally shared a screenshot containing
+  private information ([Smallpdf survey](https://smallpdf.com/blog/screenshotted-to-death)).
 
-| Concern | On-device | Cloud | HybridLens |
+Regex-based redaction tools catch emails and card numbers but not *context*: a customer's name in a
+billing table, a contract price, an internal codename. A cloud model could understand that context —
+but sending the raw screenshot to the cloud to decide what's private defeats the purpose.
+
+## The idea: on-device AI as the gatekeeper, cloud AI as the power tool
+
+This is the split hybrid inference was made for:
+
+| Step | Where it runs | Firebase AI Logic mode | Why |
 |---|---|---|---|
-| Privacy | ✅ image stays local | ❌ image uploaded | ✅ only text goes to cloud, opt-in |
-| Offline | ✅ | ❌ | ✅ falls back to on-device |
-| Cost per request | ✅ ~0 | ❌ per-call | ✅ cloud only for enhancement |
-| Output richness | basic caption | rich | rich when available, solid when not |
-| Latency | fast after load | network-bound | best of both |
+| Read the text (OCR) | This tab (Tesseract.js, WebAssembly) | — | Raw pixels never leave the device |
+| Decide what's private, using **your plain-language rules** | **Gemini Nano in Chrome** | `ONLY_ON_DEVICE` | Raw text never leaves the device. **No cloud fallback by design** — if Nano is unavailable, a local rule engine is used instead |
+| Answer your question about the **redacted** image | **Gemini in the cloud** | `PREFER_IN_CLOUD` | Best quality for the real task; if offline or the cloud fails, the SDK falls back to Gemini Nano |
+
+### Features
+
+1. **Plain-language privacy rules, enforced on-device.** Write *"Hide customer names, prices and
+   internal URLs"* — Gemini Nano applies it with structured JSON output (`responseConstraint`).
+   Built-in rules always cover emails, phones, card numbers (Luhn-checked), IBANs, IDs, passwords,
+   API keys/tokens (AWS, OpenAI/Stripe-style, GitHub, Google, Slack, JWT, Bearer), IPs and internal hosts.
+2. **Hallucination-proof redaction.** Every item the model reports is matched back to OCR word boxes;
+   anything that isn't actually in the image is dropped.
+3. **Human in the loop.** Click a box to un-hide it, drag to hide anything else, and toggle
+   *"Show exactly what the cloud will see"*.
+4. **Ask the cloud — safely.** Send only the redacted image (re-encoded, metadata stripped) plus your
+   question. A badge shows whether the answer came from the cloud or the on-device fallback.
+5. **Privacy receipt.** After each request: what was sent (size, SHA-256), what was hidden, and what
+   never left the device.
+6. **Use it anywhere.** Copy or download the redacted image and paste it into any AI tool.
+
+## How Firebase AI Logic is used (code)
+
+All AI calls go through the Firebase JS SDK (`firebase@13.3.0`) — see [`js/ai.js`](js/ai.js):
+
+- `initializeApp` + `initializeAppCheck` (reCAPTCHA v3, or a debug token for local dev) — App Check is required by Firebase AI Logic.
+- `getAI(app, { backend: new GoogleAIBackend() })`
+- Scan model: `getGenerativeModel(ai, { mode: InferenceMode.ONLY_ON_DEVICE, onDeviceParams: { createOptions, promptOptions: { responseConstraint } } })`,
+  with `initializeDeviceModel()` triggered by the *Enable on-device AI* button to download Gemini Nano.
+- Ask model: `getGenerativeModel(ai, { mode: InferenceMode.PREFER_IN_CLOUD, inCloudParams: { model } })`,
+  called with the redacted image as `inlineData`; `response.inferenceSource` drives the route badge and receipt.
 
 ## Run it
 
-It's a static web app — no build step, no server, no keys in the repo.
+Static site, no build step.
 
-- **Live demo:** GitHub Pages link in the Devpost submission.
-- **Locally:** `python3 -m http.server 8000` in this folder, then open `http://localhost:8000`.
-  (A local server is required — ES modules and model loading don't work from `file://`.)
+```bash
+python3 -m http.server 8000   # then open http://localhost:8000 in Chrome desktop
+```
 
-First run downloads the on-device model (~230 MB) from the Hugging Face CDN and caches it
-in the browser; later runs are instant and fully offline-capable.
+Without Firebase configured, OCR + rule-based redaction + copy/download still work.
 
-To try the cloud step, get a free Gemini API key from
-[Google AI Studio](https://aistudio.google.com/apikey) and paste it into the app.
-The key is kept only in the page's memory — it is never committed, stored, or sent anywhere
-except the Gemini API call itself.
+### Set up Firebase (once)
+
+1. Create a Firebase project → **AI Logic** → *Get started* → choose the **Gemini Developer API**.
+2. Project settings → *Your apps* → add a **Web app**; copy its config into [`firebase-config.js`](firebase-config.js).
+3. **App Check** → register the web app with **reCAPTCHA v3** (paste the reCAPTCHA *secret* key in the
+   console only); put the *site* key in `firebase-config.js`. Allowed domains: `bradduy.github.io`, `localhost`.
+   For local development you can instead add a debug token in App Check → *Manage debug tokens*.
+4. Enforce App Check for Firebase AI Logic.
+
+### On-device AI requirements
+
+Gemini Nano via the Prompt API needs **Chrome desktop** (Windows, macOS, Linux, ChromeOS on
+Chromebook Plus) with enough free disk space for the model. Open the app and press
+**Enable on-device AI** once to download it. On other browsers ScreenGuard keeps working with the
+local rule engine — it never sends raw screenshots to the cloud to compensate.
 
 ## Tech
 
-- Transformers.js 2.17 (`Xenova/vit-gpt2-image-captioning`) — on-device inference, WASM
-- Gemini 2.5 Flash via the Gemini REST API — cloud enhancement
-- Vanilla HTML/CSS/JS — zero build, zero dependencies to install
+Firebase AI Logic (hybrid inference, App Check) · Gemini Nano (Chrome Prompt API) · Gemini (cloud) ·
+Tesseract.js 6 (WebAssembly OCR) · vanilla HTML/CSS/JS, zero build.
 
 ## Author
 
-Duy Tran Thanh — Senior AI Engineer (LLM systems, RAG, multi-agent platforms), Hanoi, Vietnam.
-Solo entry for #BuildHybridAI.
+Duy Tran Thanh — Senior AI Engineer, Hanoi, Vietnam. Solo entry for #BuildHybridAI.
