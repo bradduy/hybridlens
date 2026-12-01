@@ -13,7 +13,7 @@ say; you review the boxes, and only the redacted copy is pasted into the page.
 4. Click the ScreenGuard icon. If it says *Gemini Nano not downloaded yet*, press **Download Gemini Nano**
    once. Without Gemini Nano, the built-in rules still run.
 
-Needs Chrome desktop 138 or later. Gemini Nano runs on Windows, macOS, Linux and ChromeOS (Chromebook Plus).
+Needs Chrome desktop 138 or later.
 
 ## How it works
 

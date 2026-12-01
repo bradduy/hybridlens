@@ -123,7 +123,7 @@ async function run() {
   renderSummary(summary);
   renderMisses(results);
   const report = {
-    date: new Date().toISOString(), userAgent: navigator.userAgent, nano: status, runsPerCase: runs,
+    nano: status, runsPerCase: runs,
     policy: POLICY, totalSeconds: Math.round((performance.now() - t0) / 1000), summary, results,
   };
   $('json').textContent = JSON.stringify(report, null, 2);

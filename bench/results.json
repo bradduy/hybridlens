@@ -1,6 +1,4 @@
 {
- "date": "2026-11-30T15:29:24.560Z",
- "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
  "nano": "available",
  "runsPerCase": 5,
  "policy": "Also hide customer names, prices and contract values, and any internal hostnames or URLs.",

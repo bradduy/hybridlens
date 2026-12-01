@@ -63,8 +63,8 @@ terminal log, HR sheet, bank transfer, Vietnamese chat…), Nano 5 runs each.
 | Rules only | **46%** (31/68) | 13% | 0% | 0% | <0.1 s |
 | Rules + Gemini Nano | **99.7%** (339/340) | 99% | 100% | 17% | 9.6 s |
 
-Chrome 158, Apple-silicon MacBook, Nov 30 2026. Raw data in [`bench/results.json`](bench/results.json). Nano
-over-redacts a little, which is why review is part of the product.
+Raw data in [`bench/results.json`](bench/results.json). Nano over-redacts a little, which is why review is
+part of the product.
 
 ## Chrome extension (beta)
 
@@ -100,4 +100,4 @@ extension/ Chrome extension (shares js/ via sync.sh)
 
 ## License and author
 
-[Apache-2.0](LICENSE). Duy Tran Thanh, Senior AI Engineer, Hanoi. Solo entry for #BuildHybridAI.
+[Apache-2.0](LICENSE). Duy Tran Thanh, Principal AI Engineer. Solo entry for #BuildHybridAI.
