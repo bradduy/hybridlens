@@ -1,6 +1,6 @@
 // Local OCR with Tesseract.js (WebAssembly). The image is processed in a Web Worker
 // inside this tab; only the OCR engine and language data are downloaded (once, then cached).
-import Tesseract from 'https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.esm.min.js';
+import Tesseract, { workerOptions } from './tesseract.js';
 
 const { createWorker } = Tesseract;
 
@@ -9,6 +9,7 @@ let progressCb = null;
 
 function getWorker() {
   workerPromise ??= createWorker(['eng', 'vie'], 1, {
+    ...workerOptions,
     logger: m => progressCb?.(m),
   });
   return workerPromise;

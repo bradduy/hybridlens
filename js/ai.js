@@ -11,11 +11,10 @@
 //              gives the best answer; if the network or cloud fails, the SDK falls
 //              back to Gemini Nano on the device.
 
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js';
-import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'https://www.gstatic.com/firebasejs/13.3.0/firebase-app-check.js';
 import {
+  initializeApp, initializeAppCheck, ReCaptchaEnterpriseProvider,
   getAI, getGenerativeModel, GoogleAIBackend, InferenceMode, InferenceSource,
-} from 'https://www.gstatic.com/firebasejs/13.3.0/firebase-ai.js';
+} from './firebase.js';
 import { firebaseConfig, appCheckConfig, cloudModel } from '../firebase-config.js';
 import { CATEGORIES } from './detect.js';
 

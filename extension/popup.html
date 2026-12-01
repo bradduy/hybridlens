@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ScreenGuard</title>
+<link rel="stylesheet" href="review.css">
+<style>
+  html, body { height: auto; }
+  body { display: block; width: 340px; padding: 16px; }
+  .brand { margin-bottom: 4px; }
+  .lead { margin: 0 0 14px; color: var(--muted); }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); }
+  .row b { display: block; font-weight: 600; }
+  .row small { color: var(--muted); font-size: 12px; }
+  .chip { margin: 0 0 12px; }
+  textarea { width: 100%; resize: vertical; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-strong);
+    background: var(--raised); color: var(--ink); font: inherit; }
+  .block { padding: 12px 0; border-top: 1px solid var(--border); }
+  .block p { margin: 0 0 8px; color: var(--muted); font-size: 12.5px; }
+  .btn.primary { width: 100%; justify-content: center; margin-top: 4px; }
+  .links { display: flex; justify-content: space-between; margin-top: 12px; font-size: 12.5px; }
+  .links a { color: var(--muted); }
+</style>
+</head>
+<body>
+  <div class="brand">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/><rect x="7.5" y="10" width="9" height="3" rx="1"/></svg>
+    ScreenGuard
+  </div>
+  <p class="lead">Hides what's private in screenshots before they reach an AI chat. Checked on this device by Gemini Nano.</p>
+  <span class="chip" id="chipDevice">Checking Gemini Nano…</span>
+  <button class="btn small" id="enableDevice" hidden>Download Gemini Nano</button>
+
+  <div class="row">
+    <div><b>Check screenshots on AI sites</b><small id="siteNote">ChatGPT, Gemini, Claude, Copilot, Perplexity and more</small></div>
+    <label class="switch"><input type="checkbox" id="enabled" checked aria-label="Check screenshots on AI sites"><span class="track" aria-hidden="true"></span></label>
+  </div>
+
+  <div class="block">
+    <p>Your privacy rules (personal data, passwords, keys and account numbers are always hidden):</p>
+    <textarea id="policy" rows="3" placeholder="Also hide customer names, prices and internal URLs."></textarea>
+  </div>
+
+  <button class="btn primary" id="openTool">Redact a screenshot</button>
+  <div class="links">
+    <a href="https://bradduy.github.io/hybridlens/" target="_blank" rel="noopener">How it works</a>
+    <a href="https://github.com/bradduy/hybridlens" target="_blank" rel="noopener">Source code</a>
+  </div>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

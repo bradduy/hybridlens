@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScreenGuard: review screenshot</title>
+<link rel="icon" href="icons/icon32.png">
+<link rel="stylesheet" href="review.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/><rect x="7.5" y="10" width="9" height="3" rx="1"/></svg>
+    ScreenGuard
+  </div>
+  <p class="dest" id="dest">Hide what's private before you share a screenshot with AI.</p>
+  <span class="chip" id="chipDevice">Checking Gemini Nano…</span>
+  <button class="btn small" id="enableDevice" hidden>Download Gemini Nano</button>
+</header>
+
+<main class="layout">
+  <section class="stage">
+    <div class="stage-head">
+      <div class="thumbs" id="thumbs" hidden></div>
+      <label class="switch">
+        <input type="checkbox" id="preview">
+        <span class="track" aria-hidden="true"></span>
+        <span id="previewLabel">Preview what gets shared</span>
+      </label>
+    </div>
+    <div class="canvas-wrap" id="canvasWrap">
+      <canvas id="editor" hidden></canvas>
+      <div class="drop" id="drop">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/><rect x="7.5" y="10" width="9" height="3" rx="1"/></svg>
+        <p><b>Paste a screenshot</b> (<kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>V</kbd>) or drop an image here</p>
+        <label class="btn">Choose image<input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/bmp" hidden></label>
+      </div>
+    </div>
+    <p class="hint">Click a box to show or hide it. Drag across the image to hide anything else.</p>
+  </section>
+
+  <aside class="side">
+    <p class="status" id="status" aria-live="polite">Waiting for a screenshot.</p>
+    <div class="list-head"><h2>What gets hidden</h2><span id="count"></span></div>
+    <ul class="findings" id="findings"></ul>
+    <details class="rules" id="rules">
+      <summary>Your privacy rules</summary>
+      <p>Personal data, passwords, keys and account numbers are always hidden. Add anything else in plain language; Gemini Nano applies it on this device.</p>
+      <textarea id="policy" rows="3" placeholder="Also hide customer names, prices and internal URLs."></textarea>
+      <button class="btn small" id="rescan" disabled>Scan again with these rules</button>
+    </details>
+    <p class="private"><span class="dot"></span>Checked on this device. Nothing has been sent anywhere.</p>
+  </aside>
+</main>
+
+<footer class="actions">
+  <div class="guard-actions" id="guardActions" hidden>
+    <button class="btn ghost" id="cancelBtn">Cancel <kbd>Esc</kbd></button>
+    <button class="btn" id="originalBtn">Paste original</button>
+    <button class="btn primary" id="pasteBtn" disabled>Paste redacted image <kbd>↵</kbd></button>
+  </div>
+  <div class="tool-actions" id="toolActions">
+    <span class="note" id="copyStatus" aria-live="polite"></span>
+    <button class="btn" id="downloadBtn" disabled>Download</button>
+    <button class="btn primary" id="copyBtn" disabled>Copy redacted image</button>
+  </div>
+</footer>
+<script type="module" src="review.js"></script>
+</body>
+</html>

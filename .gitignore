@@ -1,1 +1,4 @@
 demo-video/
+.DS_Store
+# Tesseract OCR engine (6 MB, third-party): download with ./extension/sync.sh --vendor
+extension/vendor/tesseract/tesseract-core-simd-lstm.wasm.js
